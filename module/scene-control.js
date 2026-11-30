@@ -11,16 +11,15 @@ const PATROL_TOOLS = [
 /**
  * Builds the tool map (keyed by tool name, with order) from the PATROL_TOOLS table.
  * Every tool gets `button: true` (momentary button, never moves `activeTool`) and
- * BOTH `onChange` and `onClick` pointing at the same handler: the v13/v14
- * `SceneControlTool` schema fires `onChange(event, active)` for button tools —
- * `onClick` alone is silently ignored there, which is why the buttons used to do
- * nothing. The handlers are idempotent (starting an already-walking patrol and
- * halting a halted one are no-ops), so a build that fires both is harmless.
+ * ONLY `onChange`: that is the v13/v14 `SceneControlTool` callback for button
+ * tools — the v13/v14 schema has no `onClick` property at all, so registering
+ * `onClick` too makes builds that honor both callbacks double-fire the action
+ * (the 3.5.1 double-notification bug). `onChange` alone fires exactly once.
  */
 function buildTools() {
     const tools = {};
     PATROL_TOOLS.forEach(([name, title, icon, handler], index) => {
-        tools[name] = { name, order: index + 1, title, icon, button: true, onClick: handler, onChange: handler };
+        tools[name] = { name, order: index + 1, title, icon, button: true, onChange: handler };
     });
     return tools;
 }
