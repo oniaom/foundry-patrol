@@ -166,8 +166,9 @@ controls.js popup (showPointMenu/closePointMenu) → patroller.js mutations → 
   **Start all patrols** / **Stop all patrols** — that call the exported
   `startAllRoutes`/`haltAllRoutes` from `keys.js`, i.e. exactly the
   start/stop-all keybindings, reachable by mouse. Tools are flagged `button: true`
-  and carry `onChange` (the v13/v14 `SceneControlTool` callback for button tools;
-  `onClick` is kept as a fallback — alone it is ignored in v13/v14) and the control keeps
+  and carry only `onChange` — the v13/v14 `SceneControlTool` callback for button tools
+  (the schema has no `onClick`; registering it too double-fires on builds that honor
+  both) — and the control keeps
   `activeTool: ""` so opening it never triggers an action. No `layer`
   association: point picking is DOM-level and must not switch the active
   canvas layer.

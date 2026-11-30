@@ -1,6 +1,10 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## [3.5.2] - Bug fix
+### Fixed:
+- The Patrol Tool's **Start all patrols / Stop all patrols** buttons could fire their handler twice per click (the "Routes started/halted" notification popped up twice in 3.5.1) because the tools registered `onClick` in addition to `onChange`. The v13/v14 `SceneControlTool` schema has **no `onClick` property** — `onChange(event, active)` is the only button callback — so the tools now register `onChange` only (`module/scene-control.js`).
+
 ## [3.5.1] - Bug fix
 ### Fixed:
 - The Patrol Tool's **Start all patrols / Stop all patrols** buttons did nothing in v13/v14: the v13+ `SceneControlTool` schema fires `onChange(event, active)` for `button: true` tools, and `onClick` alone is silently ignored there. The tools now set both `onChange` and `onClick` (`module/scene-control.js`), so the buttons work again — previously tokens only started via each token's HUD route button or the Ctrl+Shift+G keybinding.

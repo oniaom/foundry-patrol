@@ -116,12 +116,12 @@ ARCHITECTURE.md      codebase map — read with this file, keep in sync
   (render cache synced by `TokenPatrollerManager._syncRoutesFlag`). Never add new
   storage without updating `ARCHITECTURE.md`.
 - Route rendering is **GM-only** (`RoutesLayer._draw` sets `visible = game.user.isGM`).
-- **Scene-control tools need `button: true` AND an `onChange` handler in v13/v14.**
-  The v13/v14 `SceneControlTool` schema fires `onChange(event, active)` for button
-  tools — `onClick` alone is silently ignored there (the Patrol Tool buttons used to
-  do nothing). `module/scene-control.js` sets both (`onClick` kept as a fallback;
-  the handlers are idempotent). Keep `activeTool: ""` on the control so opening it
-  never fires a tool. See `module/scene-control.js`.
+- **Scene-control tools in v13/v14 need `button: true` and an `onChange` handler — and NOT `onClick`.**
+  The v13/v14 `SceneControlTool` schema has `onChange(event, active)` for button tools and no
+  `onClick` property: `onClick` alone is silently ignored there (the Patrol Tool buttons did
+  nothing in ≤3.5.0), while registering both makes builds that honor both callbacks
+  double-fire the action (3.5.1 double-notification bug). `module/scene-control.js` registers
+  `onChange` only. Keep `activeTool: ""` on the control so opening it never fires a tool.
 - After any mutation of plot points call `livePlotUpdate()` (syncs the `routes` flag
   and redraws the layer). The layer's `_draw()` recreates all children, so any
   per-frame/selection state must be re-applied there (`_restoreSelection()`).
