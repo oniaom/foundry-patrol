@@ -4,7 +4,7 @@ import { gridSize } from "./util.js";
 
 function toVolume(value) {
     const n = Number(value);
-    const input = Number.isFinite(n) ? Math.clamped(0, n, 1) : 0.5;
+    const input = Number.isFinite(n) ? Math.min(Math.max(n, 0), 1) : 0.5;
     const helper = foundry.audio?.AudioHelper ?? globalThis.AudioHelper;
     return helper?.inputToVolume ? helper.inputToVolume(input) : input;
 }

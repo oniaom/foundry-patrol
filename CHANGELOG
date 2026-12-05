@@ -1,6 +1,10 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## [3.5.4] - Bug fix
+### Fixed:
+- **Ambient audio never played on v13/v14:** `Math.clamped()` was removed in Foundry v13, so `toVolume()` in `module/audio.js` threw `TypeError: Math.clamped is not a function` inside the creation `try/catch` and no `AmbientSound` was created (surfaced as "Foundry-Patrol: Error in creating audio"). Volume is now clamped with plain `Math.min/Math.max`.
+
 ## [3.5.3] - Bug fix
 ### Fixed:
 - **Ambient audio not playing when selected in the Patrol Menu:** submitting the Audio tab with only a file picked (Radius/Volume left blank) silently created no sound, because the form guard rejected empty radius/volume. Blank or non-positive Radius/Volume now fall back to the token's stored values, then to defaults (1 grid unit radius, 0.5 volume), so a selected audio file always produces an audible sound; a warning notification is shown if the sound still cannot be created (`module/menu.js`).

@@ -86,6 +86,8 @@ ARCHITECTURE.md      codebase map — read with this file, keep in sync
   button (`removePlotPoint`). Right-click on the canvas is left entirely to
   Foundry's own context menus — an accidental right-click must not delete a point.
   Keep it that way.
+- **`Math.clamped` was removed in v13** — never use it (throws `TypeError`); clamp with
+  plain `Math.min(Math.max(n, min), max)` instead.
 - **Deprecated globals:** in v13+ prefer the namespaced forms (`foundry.documents.BaseChatMessage`,
   `foundry.documents.BaseMacro`, `foundry.appv1.api.*`, `foundry.canvas.layers.CanvasLayer`, ...) and
   only fall back to the bare global — bare globals like `ChatMessage`/`Macro`/`Tour` log deprecation
