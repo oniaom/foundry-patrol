@@ -117,8 +117,21 @@ export class TokenHud {
 
         const patrolMenu = makeIconButton(`<i class="fas fa-caret-down"></i>`, "Patrol Menu");
 
+        const audioPaused = !!patrolData?.audioPaused;
+        const audioToggle = makeIconButton(
+            audioPaused ? `<i class="fas fa-volume-mute"></i>` : `<i class="fas fa-volume-up"></i>`,
+            audioPaused ? "Resume audio" : "Pause audio"
+        );
+        const scenePaused = !!(await TP.patrolDataManager?.getAudioPaused());
+        const sceneAudioToggle = makeIconButton(
+            scenePaused ? `<i class="fas fa-volume-off"></i>` : `<i class="fas fa-volume-up"></i>`,
+            scenePaused ? "Resume ALL scene audio" : "Pause ALL scene audio"
+        );
+
         const plotDiv = makeButtonRow("plotDiv", addPlotPoint, deletePlotPoint, plotDirection);
         const patrolDiv = makeButtonRow("patrolDiv", linearWalkHUD, patrolWalkHUD, patrolDelayHUD);
+        if (patrolData?.audioPath) patrolDiv.append(audioToggle);
+        patrolDiv.append(sceneAudioToggle);
 
         if (TP.tokenPatroller && (game.user.isGM || game.settings.get(MODULE, "enablePlayerPatrol"))) {
             if (!game.settings.get(MODULE, "disableHUD")) {
@@ -177,14 +190,25 @@ export class TokenHud {
                 {
                     el: audioToggle,
                     onClick: (ev) => {
-                        const nowPaused = flipIconToggle(ev, {
+                        flipIconToggle(ev, {
                             activeClass: "fa-volume-mute",
                             inactiveClass: "fa-volume-up",
                             activeTitle: "Resume audio",
                             inactiveTitle: "Pause audio",
                         });
                         if (patrolData?.audioPath) TP.tokenPatroller?.toggleAudioPaused(tokenId);
-                        return nowPaused;
+                    },
+                },
+                {
+                    el: sceneAudioToggle,
+                    onClick: (ev) => {
+                        const nowPaused = flipIconToggle(ev, {
+                            activeClass: "fa-volume-off",
+                            inactiveClass: "fa-volume-up",
+                            activeTitle: "Resume ALL scene audio",
+                            inactiveTitle: "Pause ALL scene audio",
+                        });
+                        TP.tokenPatroller?.setSceneAudioPaused(nowPaused);
                     },
                 },
                 { el: patrolMenu, onClick: () => new PatrolMenu(tokenId).render(true) },
