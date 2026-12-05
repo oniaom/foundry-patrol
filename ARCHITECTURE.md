@@ -183,7 +183,9 @@ controls.js popup (showPointMenu/closePointMenu) → patroller.js mutations → 
   `otherTokenVisionQuotes` (single-quote delimited in the menu, `{token.name}`
   placeholder), with Polyglot language flags when present.
 - `audio.js`: creates/moves/deletes an `AmbientSound` that follows the token
-  (`updateAmbientPosition` on each navigation step).
+  (`updateAmbientPosition` on each navigation step). The Patrol Menu
+  (`menu.js` `_handleAudioData`) creates the sound on submit; blank/non-positive
+  radius/volume fall back to the stored values, then to 1 grid unit / 0.5.
 
 ## Import graph (who imports whom)
 

@@ -112,7 +112,7 @@ TP.tokenPatroller.stopPatrol(tokenId);                // stop patrolling
 
 - **Quotes** — tokens can speak while patrolling or when spotted (single-quote delimited, `{token.name}` placeholder supported).
 - **Vision reactions** — use the token's own vision to detect PCs/NPCs; optionally stop the patrol, pause the game, or start combat when seen.
-- **Ambient audio** — attach a sound that follows the patrolling token.
+- **Ambient audio** — attach a sound that follows the patrolling token. Radius and Volume may be left blank: they default to 1 grid unit and 0.5.
 - **Token rotation** — tokens face the direction they are walking.
 
 All of these are configured per token in the Patrol Menu (caret icon in the token HUD).
