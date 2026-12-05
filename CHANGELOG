@@ -1,6 +1,10 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## [3.6.1] - Bug fix
+### Fixed:
+- **`ReferenceError: audioToggle is not defined` broke the whole token HUD** on v3.6.0: the audio pause button was referenced in the HUD action list but never declared, so `TokenHud.HUD` threw on every right-click and none of the HUD buttons (including the Patrol Menu caret) were wired. The button is now declared, and a **Pause ALL scene audio** button was added to the HUD's left row next to start/stop (`module/hud.js`).
+
 ## [3.6.0] - Features
 ### Added:
 - **Play-on-move audio mode** (Patrol Menu → Audio → "Only play when moving"): instead of a looping ambient sound, the sound plays once for every client each time the token moves to a patrol point — short sounds (footsteps, smashes) are no longer looped forever. One-shot mode is non-positional and the DM hears it too.
