@@ -1,6 +1,10 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## [3.6.3] - Bug fix
+### Fixed:
+- **Tokens could not speak (`Uncaught (in promise) TypeError: ChatMessage.getSpeaker is not a function`):** `speech.js` resolved `ChatMessage` to `foundry.documents.BaseChatMessage`, the abstract base class, which has no static `getSpeaker`/`create`. It now resolves the full `foundry.documents.ChatMessage` document class (falling back to the legacy global), so patrol/caught/vision quotes post to chat again (`module/speech.js`).
+
 ## [3.6.2] - Bug fix
 ### Fixed:
 - **"Only play when moving" was silent:** the on-move early-return in `_handleAudioData` persisted the raw blank form values, so `audioVolume` was stored as `""` → `Number("") === 0` → every one-shot broadcast played at volume 0. Normalized radius/volume are now written back to the form data (and `playMoveSound` falls back to 0.5 for non-positive stored values), so on-move sounds are audible (`module/menu.js`, `module/audio.js`).
