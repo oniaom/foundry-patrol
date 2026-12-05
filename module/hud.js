@@ -124,7 +124,7 @@ export class TokenHud {
         );
         const scenePaused = !!(await TP.patrolDataManager?.getAudioPaused());
         const sceneAudioToggle = makeIconButton(
-            scenePaused ? `<i class="fas fa-volume-off"></i>` : `<i class="fas fa-volume-up"></i>`,
+            scenePaused ? `<i class="fas fa-users-slash"></i>` : `<i class="fas fa-users"></i>`,
             scenePaused ? "Resume ALL scene audio" : "Pause ALL scene audio"
         );
 
@@ -203,8 +203,8 @@ export class TokenHud {
                     el: sceneAudioToggle,
                     onClick: (ev) => {
                         const nowPaused = flipIconToggle(ev, {
-                            activeClass: "fa-volume-off",
-                            inactiveClass: "fa-volume-up",
+                            activeClass: "fa-users-slash",
+                            inactiveClass: "fa-users",
                             activeTitle: "Resume ALL scene audio",
                             inactiveTitle: "Pause ALL scene audio",
                         });

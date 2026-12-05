@@ -1,6 +1,12 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## [3.6.2] - Bug fix
+### Fixed:
+- **"Only play when moving" was silent:** the on-move early-return in `_handleAudioData` persisted the raw blank form values, so `audioVolume` was stored as `""` → `Number("") === 0` → every one-shot broadcast played at volume 0. Normalized radius/volume are now written back to the form data (and `playMoveSound` falls back to 0.5 for non-positive stored values), so on-move sounds are audible (`module/menu.js`, `module/audio.js`).
+- **Unchecking "Only play when moving" (or the other audio checkboxes) now persists `false`** — unchecked checkboxes are absent from the form data, so the old value used to stick and the engine stayed in on-move mode while the looping sound played. The audio booleans are normalized in `_updateObject` (`module/menu.js`).
+- **Two identical volume icons in the token HUD:** the per-token pause and the scene-wide pause both rendered `fa-volume-up`. The scene-wide toggle now uses `fa-users` / `fa-users-slash` (`module/hud.js`).
+
 ## [3.6.1] - Bug fix
 ### Fixed:
 - **`ReferenceError: audioToggle is not defined` broke the whole token HUD** on v3.6.0: the audio pause button was referenced in the HUD action list but never declared, so `TokenHud.HUD` threw on every right-click and none of the HUD buttons (including the Patrol Menu caret) were wired. The button is now declared, and a **Pause ALL scene audio** button was added to the HUD's left row next to start/stop (`module/hud.js`).

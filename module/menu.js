@@ -106,6 +106,11 @@ export class PatrolMenu extends FormApplication {
         this._handleDelete(formData);
         await this._processHUDSettings(formData);
         this._handleQuoteData(formData);
+        // Unchecked checkboxes are absent from formData; normalize them so
+        // unchecking actually persists false instead of keeping the old value.
+        formData.audioOnMove = !!formData.audioOnMove;
+        formData.audioPaused = !!formData.audioPaused;
+        formData.audioDM = !!formData.audioDM;
         if ("pauseSceneAudio" in formData) {
             await TP.tokenPatroller.setSceneAudioPaused(!!formData.pauseSceneAudio);
             delete formData.pauseSceneAudio;
@@ -154,6 +159,10 @@ export class PatrolMenu extends FormApplication {
         if (!Number.isFinite(audioRadius) || audioRadius <= 0) audioRadius = TP.tokenPatroller.getAudioRadius(this.tokenId) || 1;
         let audioVolume = Number(formData.audioVolume);
         if (!Number.isFinite(audioVolume) || audioVolume <= 0) audioVolume = TP.tokenPatroller.getAudioVolume(this.tokenId) || 0.5;
+        // Write the normalized values back so the stored token data is always
+        // usable (a blank volume would persist as "" -> Number("") === 0 -> silent).
+        formData.audioRadius = audioRadius;
+        formData.audioVolume = audioVolume;
         const audioOnMove = !!formData.audioOnMove;
 
         // On-move mode plays one-shot sounds per step instead of a looping

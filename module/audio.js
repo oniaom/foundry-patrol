@@ -92,8 +92,10 @@ export class AudioHandler {
         const data = TP.tokenPatroller.getTokenData(tokenId);
         if (!data?.audioPath || data.audioOnMove != true) return;
         if (await this._tokenPaused(tokenId)) return;
+        const storedVolume = Number(data.audioVolume);
+        const volume = Number.isFinite(storedVolume) && storedVolume > 0 ? storedVolume : 0.5;
         try {
-            audioHelper()?.play?.({ src: data.audioPath, volume: toVolume(data.audioVolume), loop: false, autoplay: true }, true);
+            audioHelper()?.play?.({ src: data.audioPath, volume: toVolume(volume), loop: false, autoplay: true }, true);
         } catch (err) {
             console.log("Foundry-Patrol: Error in playing move sound", err);
         }
