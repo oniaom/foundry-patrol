@@ -139,6 +139,22 @@
                     <label>Local mode: </label><input type="checkbox" name="audioLocal" {{{determineChecked audioLocal}}} data-dtype="Boolean" />
                     <p class="notes">Enables local audio (Audio won't play through walls).</p>
                 </li>
+                <li>
+                    <label>Only play when moving: </label><input type="checkbox" name="audioOnMove" {{{determineChecked audioOnMove}}} data-dtype="Boolean" />
+                    <p class="notes">Plays the sound once each time the token moves to a patrol point instead of looping forever. Not positional: everyone (including the DM) hears it on each move.</p>
+                </li>
+                <li>
+                    <label>DM hears this sound: </label><input type="checkbox" name="audioDM" {{{determineChecked audioDM}}} data-dtype="Boolean" />
+                    <p class="notes">Also plays the looping sound locally for the GM (follow mode). In "only play when moving" mode the DM hears it automatically.</p>
+                </li>
+                <li>
+                    <label>Pause token audio: </label><input type="checkbox" name="audioPaused" {{{determineChecked audioPaused}}} data-dtype="Boolean" />
+                    <p class="notes">Pauses this token's sound (same as the HUD volume button).</p>
+                </li>
+                <li>
+                    <label>Pause ALL scene audio: </label><input type="checkbox" name="pauseSceneAudio" {{{determineChecked pauseSceneAudio}}} data-dtype="Boolean" />
+                    <p class="notes">Pauses every patrol sound on this scene until unchecked.</p>
+                </li>
                 <li class="form-group">
                     <label>Radius</label>
                     <div class="form-fields">

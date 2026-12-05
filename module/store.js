@@ -7,6 +7,7 @@ import { MODULE } from "./config.js";
 export const FLAGS = {
     PATROLS: "patrols", // source of truth: the whole per-token patrol tokenMap
     ROUTES: "routes", // render cache of plotted points, consumed by RoutesLayer
+    AUDIO_PAUSED: "audioPaused", // scene-wide pause switch for all patrol audio
 };
 
 /**
@@ -47,5 +48,15 @@ export class PatrolDataManager {
         if (Object.keys(routes ?? {}).length > 0) {
             await scene.setFlag(MODULE, FLAGS.ROUTES, routes);
         }
+    }
+
+    /** Scene-wide "pause all patrol audio" switch. */
+    async getAudioPaused() {
+        return this.scene?.getFlag(MODULE, FLAGS.AUDIO_PAUSED) ?? false;
+    }
+
+    async setAudioPaused(paused) {
+        if (!this.scene) return;
+        await this.scene.setFlag(MODULE, FLAGS.AUDIO_PAUSED, !!paused);
     }
 }

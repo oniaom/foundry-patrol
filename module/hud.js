@@ -174,8 +174,25 @@ export class TokenHud {
                         }
                     },
                 },
+                {
+                    el: audioToggle,
+                    onClick: (ev) => {
+                        const nowPaused = flipIconToggle(ev, {
+                            activeClass: "fa-volume-mute",
+                            inactiveClass: "fa-volume-up",
+                            activeTitle: "Resume audio",
+                            inactiveTitle: "Pause audio",
+                        });
+                        if (patrolData?.audioPath) TP.tokenPatroller?.toggleAudioPaused(tokenId);
+                        return nowPaused;
+                    },
+                },
                 { el: patrolMenu, onClick: () => new PatrolMenu(tokenId).render(true) },
             ];
+            if (!patrolData?.audioPath) {
+                const idx = actions.findIndex((a) => a.el === audioToggle);
+                if (idx >= 0) actions.splice(idx, 1);
+            }
             for (const { el, onClick } of actions) el.addEventListener("click", onClick);
         }
     }

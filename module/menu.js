@@ -79,6 +79,10 @@ export class PatrolMenu extends FormApplication {
             audioLocal: tokenData.audioLocal,
             audioRadius: tokenData.audioRadius ?? "",
             audioVolume: tokenData.audioVolume ?? "",
+            audioOnMove: tokenData.audioOnMove,
+            audioPaused: tokenData.audioPaused,
+            audioDM: tokenData.audioDM,
+            pauseSceneAudio: await TP.patrolDataManager.getAudioPaused(),
             catchQuotes: quotesToFormString(tokenData.catchQuotes),
             createCombat: tokenData.createCombat,
             pauseGame: tokenData.pauseGame,
@@ -102,8 +106,20 @@ export class PatrolMenu extends FormApplication {
         this._handleDelete(formData);
         await this._processHUDSettings(formData);
         this._handleQuoteData(formData);
+        if ("pauseSceneAudio" in formData) {
+            await TP.tokenPatroller.setSceneAudioPaused(!!formData.pauseSceneAudio);
+            delete formData.pauseSceneAudio;
+        }
         await this._handleAudioData(formData);
+        if (TP.audioHandler.hasAudio(this.tokenId) && "audioPaused" in formData) {
+            await TP.audioHandler.setPaused(
+                TP.tokenPatroller.getAudioID(this.tokenId),
+                !!formData.audioPaused || (await TP.patrolDataManager.getAudioPaused())
+            );
+        }
         TP.tokenPatroller.updateFormRelatedData(formData, this.tokenId);
+        // DM-hearing depends on the just-stored token data (audioDM/audioOnMove).
+        await TP.audioHandler.syncDMHearing(this.tokenId);
     }
 
     async _processHUDSettings(formData) {
@@ -138,6 +154,14 @@ export class PatrolMenu extends FormApplication {
         if (!Number.isFinite(audioRadius) || audioRadius <= 0) audioRadius = TP.tokenPatroller.getAudioRadius(this.tokenId) || 1;
         let audioVolume = Number(formData.audioVolume);
         if (!Number.isFinite(audioVolume) || audioVolume <= 0) audioVolume = TP.tokenPatroller.getAudioVolume(this.tokenId) || 0.5;
+        const audioOnMove = !!formData.audioOnMove;
+
+        // On-move mode plays one-shot sounds per step instead of a looping
+        // AmbientSound: drop any persistent sound when switching to it.
+        if (audioOnMove) {
+            if (TP.audioHandler.hasAudio(this.tokenId)) await TP.tokenPatroller.removePatrolAudio(this.tokenId);
+            return;
+        }
 
         if (
             TP.audioHandler.hasAudio(this.tokenId) &&

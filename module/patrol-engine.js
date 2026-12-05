@@ -172,7 +172,10 @@ export class PatrolEngine {
     async _navigateToNextPoint(plot, token) {
         try {
             const patrolData = this.getData(token.id);
-            if (patrolData?.audioId != null) {
+            if (patrolData?.audioOnMove) {
+                // On-move mode: one-shot sound for everyone on each step (no looping sound).
+                await TP.audioHandler.playMoveSound(token.id);
+            } else if (patrolData?.audioId != null) {
                 await TP.audioHandler.updateAmbientPosition(plot.x, plot.y, patrolData.audioId);
             }
 

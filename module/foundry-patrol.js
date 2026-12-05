@@ -85,6 +85,9 @@ async function onReady() {
     TP.audioHandler = new AudioHandler();
     TP.speechHandler = new SpeechHandler();
     await migrateAllSceneRoutes();
+    for (const tokenId of Object.keys(TP.tokenPatroller.tokenMap)) {
+        await TP.audioHandler.syncDMHearing(tokenId);
+    }
     await routesLayer()?.draw();
     const module = game.modules.get(MODULE);
     if (module) module.api = TP;
