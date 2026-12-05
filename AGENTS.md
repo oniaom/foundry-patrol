@@ -88,10 +88,14 @@ ARCHITECTURE.md      codebase map — read with this file, keep in sync
   Keep it that way.
 - **`Math.clamped` was removed in v13** — never use it (throws `TypeError`); clamp with
   plain `Math.min(Math.max(n, min), max)` instead.
-- **Deprecated globals:** in v13+ prefer the namespaced forms (`foundry.documents.BaseChatMessage`,
-  `foundry.documents.BaseMacro`, `foundry.appv1.api.*`, `foundry.canvas.layers.CanvasLayer`, ...) and
+- **Deprecated globals:** in v13+ prefer the namespaced forms (`foundry.documents.ChatMessage`,
+  `foundry.documents.Macro`, `foundry.appv1.api.*`, `foundry.canvas.layers.CanvasLayer`, ...) and
   only fall back to the bare global — bare globals like `ChatMessage`/`Macro`/`Tour` log deprecation
   warnings since v13 (removal in v15). (`Tour` is not referenced by this module at all.)
+  **Exception:** `foundry.documents.BaseChatMessage`/`BaseMacro` are the abstract base classes —
+  they have NO static methods (`getSpeaker`, `create`, ...). Always use the full document class
+  (`foundry.documents.ChatMessage`) when calling statics; using `BaseChatMessage` throws
+  `ChatMessage.getSpeaker is not a function` (fixed in 3.6.3, `module/speech.js`).
 - **Delay decimals use a dot, never a comma.** Commas are the list separator in
   the delay string ("1,5" = delays 1s and 5s), so comma→dot auto-conversion is NOT
   done; the HUD delay field instead reverts invalid input to the previous value on

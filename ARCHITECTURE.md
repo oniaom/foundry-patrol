@@ -181,7 +181,9 @@ controls.js popup (showPointMenu/closePointMenu) → patroller.js mutations → 
   "caught" quotes; optional NPC-vs-NPC checks (`otherTokenVision`).
 - `speech.js`: builds IC `ChatMessage`s from `patrolQuotes`/`catchQuotes`/
   `otherTokenVisionQuotes` (single-quote delimited in the menu, `{token.name}`
-  placeholder), with Polyglot language flags when present.
+  placeholder), with Polyglot language flags when present. Uses the full
+  `foundry.documents.ChatMessage` class (the `BaseChatMessage` base has no
+  static `getSpeaker`/`create`).
 - `audio.js`: creates/moves/deletes an `AmbientSound` that follows the token
   (`updateAmbientPosition` on each navigation step), or plays a one-shot broadcast
   per move in on-move mode (`playMoveSound` from `patrol-engine.js`), plus a local
