@@ -88,6 +88,10 @@ ARCHITECTURE.md      codebase map — read with this file, keep in sync
   Keep it that way.
 - **`Math.clamped` was removed in v13** — never use it (throws `TypeError`); clamp with
   plain `Math.min(Math.max(n, min), max)` instead.
+- **Chat message style:** create `ChatMessage`s with `style: CONST.CHAT_MESSAGE_STYLES.IC`.
+  `CONST.CHAT_MESSAGE_TYPES` was removed in v14 (deprecated proxy in v13), and since v13
+  `ChatMessage#type` is the document sub-type (e.g. `"base"`), NOT the chat style — passing a
+  style number there fails schema validation on v13/v14 (fixed in 3.6.4, `module/speech.js`).
 - **Deprecated globals:** in v13+ prefer the namespaced forms (`foundry.documents.ChatMessage`,
   `foundry.documents.Macro`, `foundry.appv1.api.*`, `foundry.canvas.layers.CanvasLayer`, ...) and
   only fall back to the bare global — bare globals like `ChatMessage`/`Macro`/`Tour` log deprecation

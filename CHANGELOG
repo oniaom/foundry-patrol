@@ -1,6 +1,10 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## [3.6.4] - Bug fix
+### Fixed:
+- **Quotes crashed with `TypeError: can't access property "IC", CONST.CHAT_MESSAGE_TYPES is undefined`:** `CONST.CHAT_MESSAGE_TYPES` was removed in Foundry v14 (deprecated proxy in v13), and since v13 `ChatMessage#type` is the document sub-type, not the chat style. `speech.js` now creates messages with `style: CONST.CHAT_MESSAGE_STYLES.IC`, which works on both v13 and v14 (`module/speech.js`).
+
 ## [3.6.3] - Bug fix
 ### Fixed:
 - **Tokens could not speak (`Uncaught (in promise) TypeError: ChatMessage.getSpeaker is not a function`):** `speech.js` resolved `ChatMessage` to `foundry.documents.BaseChatMessage`, the abstract base class, which has no static `getSpeaker`/`create`. It now resolves the full `foundry.documents.ChatMessage` document class (falling back to the legacy global), so patrol/caught/vision quotes post to chat again (`module/speech.js`).
