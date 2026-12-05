@@ -33,7 +33,7 @@ export class SpeechHandler {
             speaker: speaker,
             user: game.userId,
             content: message,
-            type: CONST.CHAT_MESSAGE_TYPES.IC,
+            style: CONST.CHAT_MESSAGE_STYLES.IC,
             flags: flags,
         });
     }

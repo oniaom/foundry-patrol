@@ -183,7 +183,9 @@ controls.js popup (showPointMenu/closePointMenu) → patroller.js mutations → 
   `otherTokenVisionQuotes` (single-quote delimited in the menu, `{token.name}`
   placeholder), with Polyglot language flags when present. Uses the full
   `foundry.documents.ChatMessage` class (the `BaseChatMessage` base has no
-  static `getSpeaker`/`create`).
+  static `getSpeaker`/`create`) and `style: CONST.CHAT_MESSAGE_STYLES.IC`
+  (`ChatMessage#type` is the document sub-type since v13; `CHAT_MESSAGE_TYPES`
+  was removed in v14).
 - `audio.js`: creates/moves/deletes an `AmbientSound` that follows the token
   (`updateAmbientPosition` on each navigation step), or plays a one-shot broadcast
   per move in on-move mode (`playMoveSound` from `patrol-engine.js`), plus a local
