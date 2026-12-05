@@ -1,6 +1,10 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## [3.5.3] - Bug fix
+### Fixed:
+- **Ambient audio not playing when selected in the Patrol Menu:** submitting the Audio tab with only a file picked (Radius/Volume left blank) silently created no sound, because the form guard rejected empty radius/volume. Blank or non-positive Radius/Volume now fall back to the token's stored values, then to defaults (1 grid unit radius, 0.5 volume), so a selected audio file always produces an audible sound; a warning notification is shown if the sound still cannot be created (`module/menu.js`).
+
 ## [3.5.2] - Bug fix
 ### Fixed:
 - The Patrol Tool's **Start all patrols / Stop all patrols** buttons could fire their handler twice per click (the "Routes started/halted" notification popped up twice in 3.5.1) because the tools registered `onClick` in addition to `onChange`. The v13/v14 `SceneControlTool` schema has **no `onClick` property** — `onChange(event, active)` is the only button callback — so the tools now register `onChange` only (`module/scene-control.js`).

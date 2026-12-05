@@ -129,10 +129,15 @@ export class PatrolMenu extends FormApplication {
     }
 
     async _handleAudioData(formData) {
-        const audioPath = formData.audioPath ?? "";
-        const audioRadius = Number(formData.audioRadius);
-        const audioVolume = Number(formData.audioVolume);
+        const audioPath = String(formData.audioPath ?? "").trim();
         const audioLocal = !!formData.audioLocal;
+        // Blank or non-positive radius/volume fall back to the stored values,
+        // then to defaults (1 grid unit, 0.5 volume), so a selected audio file
+        // always produces an audible sound instead of being silently skipped.
+        let audioRadius = Number(formData.audioRadius);
+        if (!Number.isFinite(audioRadius) || audioRadius <= 0) audioRadius = TP.tokenPatroller.getAudioRadius(this.tokenId) || 1;
+        let audioVolume = Number(formData.audioVolume);
+        if (!Number.isFinite(audioVolume) || audioVolume <= 0) audioVolume = TP.tokenPatroller.getAudioVolume(this.tokenId) || 0.5;
 
         if (
             TP.audioHandler.hasAudio(this.tokenId) &&
@@ -144,10 +149,11 @@ export class PatrolMenu extends FormApplication {
             await TP.audioHandler.updateAudioInfo(TP.tokenPatroller.getAudioID(this.tokenId), audioPath, audioLocal, audioRadius, audioVolume);
             return;
         }
-        if (TP.audioHandler.hasAudio(this.tokenId) || audioPath.length == 0 || !audioRadius || !audioVolume) return;
+        if (TP.audioHandler.hasAudio(this.tokenId) || audioPath.length == 0) return;
 
         const sound = await TP.audioHandler.createPatrolAudio(this.tokenId, audioPath, audioLocal, audioRadius, audioVolume);
         if (sound) formData.audioId = sound.id;
+        else ui.notifications.warn("Foundry-Patrol: Audio path set, but the ambient sound could not be created.");
     }
 
     activateListeners(html) {
