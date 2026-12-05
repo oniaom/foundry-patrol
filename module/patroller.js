@@ -209,7 +209,37 @@ export class TokenPatrollerManager {
         this.tokenMap[tokenId].audioVolume = null;
         this.tokenMap[tokenId].audioRadius = null;
 
+        await TP.audioHandler?.syncDMHearing(tokenId);
         await this._saveAndUpdate(this.tokenMap);
+    }
+
+    /** Deletes only the token's AmbientSound (used when switching to on-move mode). */
+    async removePatrolAudio(tokenId) {
+        if (!this.tokenMap[tokenId]) return;
+        const audioId = this.tokenMap[tokenId].audioId;
+        if (audioId) canvas.sounds.get(audioId)?.document.delete();
+        this.tokenMap[tokenId].audioId = null;
+        TP.audioHandler?.stopDMHearing(tokenId);
+        await this._saveAndUpdate(this.tokenMap);
+    }
+
+    /** HUD button: pauses/resumes this token's patrol audio. */
+    async toggleAudioPaused(tokenId) {
+        if (!this.tokenMap[tokenId]) return;
+        this.tokenMap[tokenId].audioPaused = !this.tokenMap[tokenId].audioPaused;
+        const paused = this.tokenMap[tokenId].audioPaused || (await TP.patrolDataManager.getAudioPaused());
+        if (this.tokenMap[tokenId].audioId) await TP.audioHandler.setPaused(this.tokenMap[tokenId].audioId, paused);
+        await TP.audioHandler.syncDMHearing(tokenId);
+        await this._saveAndUpdate(this.tokenMap);
+    }
+
+    /** Patrol Menu scene switch: pauses/resumes all patrol audio on the viewed scene. */
+    async setSceneAudioPaused(paused) {
+        await TP.patrolDataManager.setAudioPaused(paused);
+        for (const [tokenId, data] of Object.entries(this.tokenMap)) {
+            if (data.audioId) await TP.audioHandler.setPaused(data.audioId, paused || !!data.audioPaused);
+            await TP.audioHandler.syncDMHearing(tokenId);
+        }
     }
 
     // ------------------------------------------------------------------

@@ -114,8 +114,9 @@ ARCHITECTURE.md      codebase map — read with this file, keep in sync
   deprecated getter returning the event itself. Graphics styling: v8 `fill()/stroke()`
   after building the path; the code supports both v8 and v7 APIs — keep it that way.
 - All persistent data lives in **scene flags** (key names owned by `FLAGS` in
-  `store.js`): `patrols` (source of truth, `PatrolDataManager`) and `routes`
-  (render cache synced by `TokenPatrollerManager._syncRoutesFlag`). Never add new
+  `store.js`): `patrols` (source of truth, `PatrolDataManager`), `routes`
+  (render cache synced by `TokenPatrollerManager._syncRoutesFlag`), and
+  `audioPaused` (scene-wide pause switch for all patrol audio). Never add new
   storage without updating `ARCHITECTURE.md`.
 - Route rendering is **GM-only** (`RoutesLayer._draw` sets `visible = game.user.isGM`).
 - **Scene-control tools in v13/v14 need `button: true` and an `onChange` handler — and NOT `onClick`.**

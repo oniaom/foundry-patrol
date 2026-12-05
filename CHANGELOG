@@ -1,6 +1,14 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## [3.6.0] - Features
+### Added:
+- **Play-on-move audio mode** (Patrol Menu → Audio → "Only play when moving"): instead of a looping ambient sound, the sound plays once for every client each time the token moves to a patrol point — short sounds (footsteps, smashes) are no longer looped forever. One-shot mode is non-positional and the DM hears it too.
+- **DM hearing** (Audio → "DM hears this sound"): in follow mode the GM client also gets a local looping playback of the token's sound.
+- **Pause controls**: a volume button in the token HUD pauses/resumes the token's audio (Audio → "Pause token audio" does the same), and Audio → "Pause ALL scene audio" pauses every patrol sound on the scene (stored in the new `audioPaused` scene flag).
+### Fixed:
+- The created `AmbientSound` now sets `repeat: true` (the v13 field; the old `loop` key was silently dropped).
+
 ## [3.5.4] - Bug fix
 ### Fixed:
 - **Ambient audio never played on v13/v14:** `Math.clamped()` was removed in Foundry v13, so `toVolume()` in `module/audio.js` threw `TypeError: Math.clamped is not a function` inside the creation `try/catch` and no `AmbientSound` was created (surfaced as "Foundry-Patrol: Error in creating audio"). Volume is now clamped with plain `Math.min/Math.max`.

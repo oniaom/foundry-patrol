@@ -31,6 +31,9 @@ export function createDefaultPatrolData() {
         audioPath: null,
         audioVolume: null,
         audioRadius: null,
+        audioOnMove: false, // true: play the sound once per move instead of a looping AmbientSound
+        audioPaused: false, // per-token pause (HUD button); scene-wide pause lives in the scene flag
+        audioDM: false, // true: the GM client also hears the looping sound locally
         tokenRotation: false,
         visionChecking: false,
         stopWhenSeen: false,

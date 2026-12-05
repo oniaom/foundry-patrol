@@ -183,9 +183,13 @@ controls.js popup (showPointMenu/closePointMenu) → patroller.js mutations → 
   `otherTokenVisionQuotes` (single-quote delimited in the menu, `{token.name}`
   placeholder), with Polyglot language flags when present.
 - `audio.js`: creates/moves/deletes an `AmbientSound` that follows the token
-  (`updateAmbientPosition` on each navigation step). The Patrol Menu
+  (`updateAmbientPosition` on each navigation step), or plays a one-shot broadcast
+  per move in on-move mode (`playMoveSound` from `patrol-engine.js`), plus a local
+  DM loop (`syncDMHearing`) and pause handling (`setPaused`). The Patrol Menu
   (`menu.js` `_handleAudioData`) creates the sound on submit; blank/non-positive
   radius/volume fall back to the stored values, then to 1 grid unit / 0.5.
+  Per-token `audioOnMove`/`audioPaused`/`audioDM` live in the `patrols` flag;
+  the scene-wide pause switch is the `audioPaused` scene flag (`store.js`).
 
 ## Import graph (who imports whom)
 
